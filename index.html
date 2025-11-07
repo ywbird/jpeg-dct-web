@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JPEG DCT-II</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraphcore.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/jsxgraph/distrib/jsxgraph.css">
+  <script>
+    MathJax = {
+      options: {
+        enableExplorer: false,
+      },
+      output: {
+        displayOverflow: 'linebreak',  // break long lines
+        linebreaks: {                  // options for when overflow is linebreak
+          inline: true,                   // true for browser-based breaking of in-line equations
+          width: '80%',                  // a fixed size or a percentage of the container width
+          lineleading: .2,                // the default lineleading in em units
+          LinebreakVisitor: null,         // The LinebreakVisitor to use
+        }
+      }
+    }
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="container">
+    \[G_{u,v} =
+    \displaystyle{\frac14\alpha(u)\alpha(v)\sum^7_{x=0}\sum^7_{y=0}g_{x,y}\cos\left[\frac{(2x+1)u\pi}{2\times8}\right]\cos\left[\frac{(2y+1)v\pi}{2\times8}\right]}\]
+    <div id="graphs">
+      <div>
+        <div id="canvas"></div>
+        <div>
+          <input type="file" accept="image/png" id="file">
+          <button id="load">Load</button>
+          <button id="black">Black</button>
+          <button id="white" disabled>White</button>
+          <button id="reset">Reset</button>
+          <br>
+          <p id="msg">...</p>
+        </div>
+      </div>
+      <div id="jxg" class="jxgbox"></div>
+    </div>
+    <div><button id="dctprocess">Process</button></div>
+  </div>
+
+  <div id="quantization">
+    <div id="qnb">
+      <div id="q">
+      </div>
+      <div>
+        $$
+        Q=\left[\begin{array}{rrrrrrrr}
+        16& 11& 10& 16& 24& 40& 51& 61 \\
+        12& 12& 14& 19& 26& 58& 60& 55 \\
+        14& 13& 16& 24& 40& 57& 69& 56 \\
+        14& 17& 22& 29& 51& 87& 80& 62 \\
+        18& 22& 37& 56& 68& 109& 103& 77 \\
+        24& 35& 55& 64& 81& 104& 113& 92 \\
+        49& 64& 78& 87& 103& 121& 120& 101 \\
+        72& 92& 95& 98& 112& 100& 103& 99\\
+        \end{array}\right]
+        $$
+      </div>
+    </div>
+    <div>
+      $$
+      B_{j,k} = \Bigl\lfloor \frac{G_{j,k}}{Q_{j,k}}\Bigr\rceil\quad 0\leq j&lt;7, 0\leq k&lt;7
+      $$
+    </div>
+    <div id="b"></div>
+    <pre id="bl" style="font-size: 200%; width: 70%;"></pre>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
